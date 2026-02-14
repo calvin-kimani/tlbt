@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--color-vault-950: #0b0e11;
+	--color-vault-900: #0e1217;
+	--color-vault-850: #131820;
+	--color-vault-800: #181d27;
+	--color-vault-700: #1e2533;
+	--color-vault-600: #2b3544;
+	--color-vault-500: #475569;
+	--color-vault-400: #64748b;
+	--color-vault-300: #94a3b8;
+	--color-vault-200: #cbd5e1;
+	--color-vault-100: #e2e8f0;
+	--color-vault-accent: #3b82f6;
+	--color-vault-green: #22c55e;
+	--color-vault-red: #ef4444;
+	--color-vault-yellow: #eab308;
+}
+
+@layer base {
+	body {
+		background: var(--color-vault-950);
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		color: var(--color-vault-300);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--color-vault-accent) 30%, transparent);
+	}
+
+	input[type='number']::-webkit-inner-spin-button,
+	input[type='number']::-webkit-outer-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+	input[type='number'] {
+		-moz-appearance: textfield;
+		appearance: textfield;
+	}
+}
+
+@utility card {
+	background: var(--color-vault-850);
+	border: 1px solid var(--color-vault-700);
+	border-radius: 1rem;
+}
+
+@utility card-interactive {
+	background: var(--color-vault-850);
+	border: 1px solid var(--color-vault-700);
+	border-radius: 1rem;
+	transition: border-color 150ms ease;
+	&:hover {
+		border-color: var(--color-vault-600);
+	}
+}
+
+@utility input-field {
+	width: 100%;
+	border-radius: 0.75rem;
+	border: 1px solid var(--color-vault-700);
+	background: var(--color-vault-900);
+	padding: 0.625rem 0.875rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	color: white;
+	transition: border-color 150ms ease;
+	&::placeholder {
+		color: var(--color-vault-500);
+	}
+	&:focus {
+		border-color: var(--color-vault-accent);
+		outline: none;
+		box-shadow: 0 0 0 1px var(--color-vault-accent);
+	}
+}
+
+@utility btn-primary {
+	width: 100%;
+	border-radius: 0.75rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	background: var(--color-vault-accent);
+	color: white;
+	transition: opacity 150ms ease;
+	&:hover:not(:disabled) {
+		opacity: 0.9;
+	}
+	&:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+}
+
+@utility btn-secondary {
+	width: 100%;
+	border-radius: 0.75rem;
+	padding: 0.625rem 1rem;
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	background: var(--color-vault-700);
+	color: var(--color-vault-200);
+	transition: background-color 150ms ease;
+	&:hover:not(:disabled) {
+		background: var(--color-vault-600);
+	}
+	&:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+}
